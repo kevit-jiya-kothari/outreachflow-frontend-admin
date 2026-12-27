@@ -3,7 +3,6 @@
   <div class="background-shape shape-two"></div>
 
   <div class="admin-login-container">
-    <!-- BRAND -->
     <div class="admin-brand">
       <div class="brand-logo">O</div>
       <div class="brand-name">
@@ -12,7 +11,6 @@
       </div>
     </div>
 
-    <!-- LOGIN CARD -->
     <div class="admin-login-card">
       <div class="login-icon">
         <span>↗</span>
@@ -24,13 +22,10 @@
       </div>
 
       <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
-        <!-- EMAIL -->
         <div class="form-group">
           <label for="admin-email">Email address</label>
-
           <div class="input-wrapper">
             <span class="input-icon">✉</span>
-
             <input
               id="admin-email"
               type="email"
@@ -51,13 +46,10 @@
           }
         </div>
 
-        <!-- PASSWORD -->
         <div class="form-group">
           <label for="admin-password">Password</label>
-
           <div class="input-wrapper">
             <span class="input-icon">◇</span>
-
             <input
               id="admin-password"
               [type]="showPassword ? 'text' : 'password'"
@@ -65,7 +57,6 @@
               placeholder="Enter your password"
               autocomplete="current-password"
             />
-
             <button
               type="button"
               class="password-toggle"
@@ -81,12 +72,10 @@
           }
         </div>
 
-        <!-- FORGOT PASSWORD -->
         <div class="forgot-password">
           <a routerLink="/forgot-password">Forgot password?</a>
         </div>
 
-        <!-- ERROR MESSAGE -->
         @if (errorMessage) {
           <div class="login-error" role="alert">
             <span>!</span>
@@ -94,13 +83,11 @@
           </div>
         }
 
-        <!-- LOGIN BUTTON -->
         <button type="submit" class="admin-login-button" [disabled]="isLoading">
           {{ isLoading ? 'Signing in...' : 'Sign In' }}
         </button>
       </form>
 
-      <!-- FOOTER -->
       <div class="admin-footer">
         <span>© 2026 OutreachFlow</span>
         <span>All rights reserved</span>

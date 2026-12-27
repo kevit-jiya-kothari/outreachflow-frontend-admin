@@ -18,7 +18,6 @@ export class AddUser {
   private readonly apiService = inject(ApiService);
 
   workspaceId: string = this.route.snapshot.queryParamMap.get('workspaceId') ?? '';
-
   isSubmitting: boolean = false;
   errorMessage: string = '';
   successMessage: string = '';
@@ -43,14 +42,11 @@ export class AddUser {
     this.isSubmitting = true;
     this.errorMessage = '';
     this.successMessage = '';
-
     const userData = this.userForm.getRawValue();
-
     this.apiService.post<unknown>(`api/workspace-members/${this.workspaceId}`, userData).subscribe({
       next: () => {
         this.successMessage = 'User added successfully.';
         this.isSubmitting = false;
-
         setTimeout(() => {
           this.router.navigate(['/admin/workspace-users']);
         }, 1000);

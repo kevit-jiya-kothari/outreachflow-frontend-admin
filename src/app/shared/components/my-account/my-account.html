@@ -7,12 +7,10 @@
     </div>
   </div>
 
-  <!-- Notifications -->
   <div class="alert success-alert" *ngIf="successMessage">
     <i class="bi bi-check-circle-fill"></i>
     {{ successMessage }}
   </div>
-
   <div class="alert error-alert" *ngIf="errorMessage">
     <i class="bi bi-exclamation-circle-fill"></i>
     {{ errorMessage }}
@@ -24,13 +22,11 @@
   </div>
 
   <ng-container *ngIf="!loading && account">
-    <!-- Personal Information -->
     <section class="account-card">
       <div class="card-heading">
         <div class="heading-icon">
           <i class="bi bi-person"></i>
         </div>
-
         <div>
           <h2>Personal Information</h2>
           <p>Update your personal account information.</p>
@@ -55,7 +51,6 @@
           <div class="form-group">
             <label for="email">Email Address</label>
             <input id="email" type="email" [value]="account.email" disabled />
-
             <small class="field-note">
               Your email address is assigned by your administrator and cannot be changed.
             </small>
@@ -71,13 +66,11 @@
       </form>
     </section>
 
-    <!-- Security -->
     <section class="account-card">
       <div class="card-heading">
         <div class="heading-icon security-icon">
           <i class="bi bi-shield-lock"></i>
         </div>
-
         <div>
           <h2>Security</h2>
           <p>Keep your account secure with a strong password.</p>
@@ -97,13 +90,11 @@
       </div>
     </section>
 
-    <!-- Account Details -->
     <section class="account-card">
       <div class="card-heading">
         <div class="heading-icon details-icon">
           <i class="bi bi-person-vcard"></i>
         </div>
-
         <div>
           <h2>Account Details</h2>
           <p>Information about your OutreachFlow account.</p>
@@ -115,7 +106,6 @@
           <span>Account Type</span>
           <strong>{{ accountType }}</strong>
         </div>
-
         <div class="detail-item">
           <span>Member Since</span>
           <strong>{{ memberSince }}</strong>
@@ -125,7 +115,6 @@
   </ng-container>
 </div>
 
-<!-- Change Password Modal -->
 <div class="modal-overlay" *ngIf="showPasswordModal" (click)="closePasswordModal()">
   <div class="password-modal" (click)="$event.stopPropagation()">
     <div class="modal-heading">
@@ -140,10 +129,8 @@
     </div>
 
     <form (ngSubmit)="changePassword()">
-      <!-- Current Password -->
       <div class="form-group">
         <label for="currentPassword">Current Password</label>
-
         <div class="password-input-wrapper">
           <input
             id="currentPassword"
@@ -153,7 +140,6 @@
             placeholder="Enter current password"
             required
           />
-
           <button
             type="button"
             class="password-toggle"
@@ -165,10 +151,8 @@
         </div>
       </div>
 
-      <!-- New Password -->
       <div class="form-group">
         <label for="newPassword">New Password</label>
-
         <div class="password-input-wrapper">
           <input
             id="newPassword"
@@ -179,7 +163,6 @@
             minlength="8"
             required
           />
-
           <button
             type="button"
             class="password-toggle"
@@ -191,10 +174,8 @@
         </div>
       </div>
 
-      <!-- Confirm Password -->
       <div class="form-group">
         <label for="confirmPassword">Confirm New Password</label>
-
         <div class="password-input-wrapper">
           <input
             id="confirmPassword"
@@ -204,7 +185,6 @@
             placeholder="Re-enter new password"
             required
           />
-
           <button
             type="button"
             class="password-toggle"
@@ -225,14 +205,12 @@
         >
           Cancel
         </button>
-
         <button type="submit" class="primary-btn" [disabled]="changingPassword">
           <span *ngIf="changingPassword">
             <i class="bi bi-arrow-repeat"></i>
             Updating...
           </span>
-
-          <span *ngIf="!changingPassword"> Update Password </span>
+          <span *ngIf="!changingPassword">Update Password</span>
         </button>
       </div>
     </form>

@@ -37,7 +37,6 @@ export class AdminLayout {
   @HostListener('document:click', ['$event'])
   onDocumentClick(event: MouseEvent): void {
     const target = event.target;
-
     if (target instanceof Element && !target.closest('.profile-menu-container')) {
       this.showProfileMenu = false;
     }

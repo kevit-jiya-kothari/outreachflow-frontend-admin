@@ -1,5 +1,4 @@
 <div class="workspaces-container">
-  <!-- PAGE HEADER -->
   <div class="page-header">
     <div>
       <h2>Workspaces</h2>
@@ -7,7 +6,6 @@
     </div>
   </div>
 
-  <!-- SUCCESS MESSAGE -->
   @if (successMessage) {
     <div class="success-message">
       <i class="bi bi-check-circle-fill"></i>
@@ -15,7 +13,6 @@
     </div>
   }
 
-  <!-- ERROR MESSAGE -->
   @if (errorMessage) {
     <div class="error-message">
       <i class="bi bi-exclamation-circle-fill"></i>
@@ -23,16 +20,12 @@
     </div>
   }
 
-  <!-- CREATE / EDIT WORKSPACE FORM -->
   <div class="workspace-form-card">
-    <h3>
-      {{ editingWorkspaceId ? 'Edit Workspace' : 'Create Workspace' }}
-    </h3>
+    <h3>{{ editingWorkspaceId ? 'Edit Workspace' : 'Create Workspace' }}</h3>
 
     <form [formGroup]="workspaceForm" (ngSubmit)="createWorkspace()">
       <div class="form-group">
         <label for="workspaceName">Workspace Name</label>
-
         <input
           id="workspaceName"
           type="text"
@@ -77,16 +70,14 @@
     </form>
   </div>
 
-  <!-- WORKSPACE TABLE SECTION -->
   <div class="workspace-list-section">
     <div class="section-header">
       <div>
         <h3>All Workspaces</h3>
       </div>
 
-      <span class="workspace-count"> {{ workspaces.length }} Workspaces </span>
+      <span class="workspace-count">{{ workspaces.length }} Workspaces</span>
     </div>
-
     @if (isLoading) {
       <div class="loading-message">
         <i class="bi bi-arrow-repeat"></i>
@@ -101,7 +92,6 @@
         <p>Create your first workspace to get started.</p>
       </div>
     } @else {
-      <!-- TABLE -->
       <div class="table-card">
         <div class="table-responsive">
           <table class="workspace-table">
@@ -130,23 +120,14 @@
                       <div class="workspace-icon">
                         {{ workspace.name.charAt(0).toUpperCase() }}
                       </div>
-
                       <span>{{ workspace.name }}</span>
                     </div>
                   </td>
-
                   <td>
                     <span class="slug-text">{{ workspace.slug }}</span>
                   </td>
-
-                  <td>
-                    {{ workspace.createdAt | date: 'dd MMM yyyy' }}
-                  </td>
-
-                  <td>
-                    {{ workspace.updatedAt | date: 'dd MMM yyyy' }}
-                  </td>
-
+                  <td>{{ workspace.createdAt | date: 'dd MMM yyyy' }}</td>
+                  <td>{{ workspace.updatedAt | date: 'dd MMM yyyy' }}</td>
                   <td>
                     <div class="table-actions">
                       <button
@@ -186,7 +167,6 @@
           </table>
         </div>
 
-        <!-- PAGINATION -->
         <div class="pagination-container">
           <div class="pagination-info">
             Showing
@@ -199,7 +179,6 @@
           <div class="pagination-controls">
             <div class="page-size-selector">
               <label for="pageSize">Rows per page:</label>
-
               <select id="pageSize" [value]="pageSize" (change)="changePageSize($event)">
                 @for (size of pageSizeOptions; track size) {
                   <option [value]="size">{{ size }}</option>
@@ -244,7 +223,6 @@
   </div>
 </div>
 
-<!-- WORKSPACE DETAILS MODAL -->
 @if (showDetailsModal && selectedWorkspaceForDetails) {
   <div class="modal-overlay" (click)="closeDetailsModal()">
     <div
@@ -273,16 +251,12 @@
       <div class="details-content">
         <div class="detail-item">
           <span class="detail-label">Workspace Name</span>
-          <span class="detail-value">
-            {{ selectedWorkspaceForDetails.name }}
-          </span>
+          <span class="detail-value">{{ selectedWorkspaceForDetails.name }}</span>
         </div>
 
         <div class="detail-item">
           <span class="detail-label">Workspace Slug</span>
-          <span class="detail-value">
-            {{ selectedWorkspaceForDetails.slug }}
-          </span>
+          <span class="detail-value">{{ selectedWorkspaceForDetails.slug }}</span>
         </div>
 
         <div class="detail-item">
@@ -309,7 +283,6 @@
   </div>
 }
 
-<!-- DELETE CONFIRMATION MODAL -->
 @if (showDeleteModal && selectedWorkspaceForDelete) {
   <div class="modal-overlay" (click)="closeDeleteModal()">
     <div
@@ -328,7 +301,6 @@
           Are you sure you want to delete
           <strong>{{ selectedWorkspaceForDelete.name }}</strong>?
         </p>
-
         <p class="delete-warning">This action cannot be undone.</p>
       </div>
 

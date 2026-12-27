@@ -27,8 +27,6 @@
     radial-gradient(circle at 85% 85%, rgba(139, 170, 225, 0.15), transparent 35%), #f4f5fb;
 }
 
-/* BACKGROUND SHAPES */
-
 .background-shape {
   position: absolute;
   border-radius: 50%;
@@ -51,8 +49,6 @@
   background: rgba(126, 163, 218, 0.1);
 }
 
-/* MAIN CONTAINER */
-
 .admin-login-container {
   position: relative;
   z-index: 1;
@@ -63,8 +59,6 @@
   max-width: 440px;
   margin: auto;
 }
-
-/* BRAND */
 
 .admin-brand {
   display: flex;
@@ -106,8 +100,6 @@
   letter-spacing: 2px;
 }
 
-/* LOGIN CARD */
-
 .admin-login-card {
   width: 100%;
   padding: 38px 38px 25px;
@@ -118,8 +110,6 @@
     0 18px 55px rgba(58, 68, 111, 0.08),
     0 3px 12px rgba(58, 68, 111, 0.03);
 }
-
-/* LOGIN ICON */
 
 .login-icon {
   display: flex;
@@ -134,8 +124,6 @@
   color: #8175c8;
   font-size: 24px;
 }
-
-/* FORM HEADING */
 
 .form-heading {
   margin: 0 0 32px;
@@ -158,8 +146,6 @@
   font-weight: 500;
   line-height: 1.7;
 }
-
-/* FORM */
 
 form {
   width: 100%;
@@ -221,8 +207,6 @@ form {
   pointer-events: none;
 }
 
-/* PASSWORD TOGGLE */
-
 .password-toggle {
   position: absolute;
   top: 50%;
@@ -243,8 +227,6 @@ form {
   color: #6257ad;
 }
 
-/* VALIDATION */
-
 .field-error {
   display: block;
   color: #d85b6d;
@@ -252,8 +234,6 @@ form {
   font-weight: 500;
   line-height: 1.4;
 }
-
-/* FORGOT PASSWORD */
 
 .forgot-password {
   display: flex;
@@ -273,8 +253,6 @@ form {
   color: #6257ad;
   text-decoration: underline;
 }
-
-/* LOGIN ERROR */
 
 .login-error {
   display: flex;
@@ -303,8 +281,6 @@ form {
   font-size: 11px;
   font-weight: 800;
 }
-
-/* SIGN IN BUTTON */
 
 .admin-login-button {
   position: relative;
@@ -340,8 +316,6 @@ form {
   cursor: not-allowed;
 }
 
-/* FOOTER */
-
 .admin-footer {
   display: flex;
   align-items: center;
@@ -354,8 +328,6 @@ form {
   font-size: 10px;
   font-weight: 500;
 }
-
-/* RESPONSIVE */
 
 @media (max-width: 600px) {
   .admin-login-page {

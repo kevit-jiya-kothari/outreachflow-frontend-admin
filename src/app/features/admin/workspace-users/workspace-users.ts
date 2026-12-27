@@ -7,7 +7,6 @@ import {
   ChangeDetectorRef,
   DestroyRef,
 } from '@angular/core';
-
 import { ApiService } from '../../../core/services/api.service';
 import { AuthService } from '../../../core/services/auth.service';
 import { Router } from '@angular/router';
@@ -51,25 +50,18 @@ export class WorkspaceUsers implements OnInit, OnDestroy {
 
   workspaces: Workspace[] = [];
   members: WorkspaceMember[] = [];
-
   selectedWorkspaceId = '';
-
   isLoading = false;
   isUpdating = false;
   isDeleting = false;
-
   errorMessage = '';
   successMessage = '';
-
   currentUserId: string | null = this.authService.getUserId();
-
   currentPage = 1;
   pageSize = 5;
   pageSizeOptions = [5, 10, 25];
-
   showDetailsModal = false;
   selectedMemberForDetails: WorkspaceMember | null = null;
-
   showDeleteModal = false;
   selectedMemberForDelete: WorkspaceMember | null = null;
 
@@ -129,29 +121,23 @@ export class WorkspaceUsers implements OnInit, OnDestroy {
 
   private showSuccess(message: string): void {
     this.clearMessages();
-
     this.successMessage = message;
-
     this.messageTimeout = setTimeout(() => {
       this.successMessage = '';
       this.messageTimeout = undefined;
       this.cdr.markForCheck();
     }, 3000);
-
     this.cdr.markForCheck();
   }
 
   private showError(message: string): void {
     this.clearMessages();
-
     this.errorMessage = message;
-
     this.messageTimeout = setTimeout(() => {
       this.errorMessage = '';
       this.messageTimeout = undefined;
       this.cdr.markForCheck();
     }, 3000);
-
     this.cdr.markForCheck();
   }
 
@@ -208,18 +194,14 @@ export class WorkspaceUsers implements OnInit, OnDestroy {
     }
 
     this.isLoading = true;
-
     const requests = this.workspaces.map((workspace) =>
       this.apiService.get<WorkspaceMember[]>(`api/workspace-members/${workspace._id}`),
     );
-
     forkJoin(requests).subscribe({
       next: (responses: WorkspaceMember[][]) => {
         this.members = responses.flat();
-
         this.isLoading = false;
         this.correctCurrentPage();
-
         this.cdr.markForCheck();
       },
       error: () => {
@@ -241,11 +223,9 @@ export class WorkspaceUsers implements OnInit, OnDestroy {
     }
 
     this.isSilentRefreshRunning = true;
-
     const requests = this.workspaces.map((workspace) =>
       this.apiService.get<WorkspaceMember[]>(`api/workspace-members/${workspace._id}`),
     );
-
     forkJoin(requests).subscribe({
       next: (responses: WorkspaceMember[][]) => {
         this.members = responses.flat();
@@ -274,7 +254,6 @@ export class WorkspaceUsers implements OnInit, OnDestroy {
   filterByWorkspace(workspaceId: string): void {
     this.selectedWorkspaceId = workspaceId;
     this.currentPage = 1;
-
     this.clearMessages();
     this.cdr.markForCheck();
   }
@@ -290,10 +269,8 @@ export class WorkspaceUsers implements OnInit, OnDestroy {
 
   changePageSize(event: Event): void {
     const select = event.target as HTMLSelectElement;
-
     this.pageSize = Number(select.value);
     this.currentPage = 1;
-
     this.cdr.markForCheck();
   }
 
@@ -335,16 +312,13 @@ export class WorkspaceUsers implements OnInit, OnDestroy {
     }
 
     const workspaceId = member.workspaceId._id;
-
     this.isUpdating = true;
     this.clearMessages();
-
     this.apiService
       .patch<WorkspaceMember>(`api/workspace-members/${workspaceId}/${member._id}`, { role })
       .subscribe({
         next: () => {
           member.role = role;
-
           this.isUpdating = false;
           this.showSuccess('Member role updated successfully.');
         },
@@ -366,7 +340,6 @@ export class WorkspaceUsers implements OnInit, OnDestroy {
     }
 
     this.clearMessages();
-
     this.selectedMemberForDelete = member;
     this.showDeleteModal = true;
   }
@@ -387,10 +360,8 @@ export class WorkspaceUsers implements OnInit, OnDestroy {
 
     const member = this.selectedMemberForDelete;
     const workspaceId = member.workspaceId._id;
-
     this.isDeleting = true;
     this.clearMessages();
-
     this.apiService.delete<void>(`api/workspace-members/${workspaceId}/${member._id}`).subscribe({
       next: () => {
         this.members = this.members.filter((item) => item._id !== member._id);
@@ -402,16 +373,13 @@ export class WorkspaceUsers implements OnInit, OnDestroy {
         this.showDeleteModal = false;
         this.selectedMemberForDelete = null;
         this.isDeleting = false;
-
         this.correctCurrentPage();
-
         this.showSuccess('Member removed successfully.');
       },
       error: () => {
         this.isDeleting = false;
         this.showDeleteModal = false;
         this.selectedMemberForDelete = null;
-
         this.showError('Failed to remove member.');
       },
     });

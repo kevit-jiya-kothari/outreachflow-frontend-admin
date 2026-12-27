@@ -1,5 +1,4 @@
 <div class="workspace-users-container">
-  <!-- PAGE HEADER -->
   <div class="page-header">
     <div>
       <h2>Workspace Users</h2>
@@ -14,7 +13,6 @@
     }
   </div>
 
-  <!-- SUCCESS MESSAGE -->
   @if (successMessage) {
     <div class="success-message">
       <i class="bi bi-check-circle-fill"></i>
@@ -22,7 +20,6 @@
     </div>
   }
 
-  <!-- ERROR MESSAGE -->
   @if (errorMessage) {
     <div class="error-message">
       <i class="bi bi-exclamation-circle-fill"></i>
@@ -30,7 +27,6 @@
     </div>
   }
 
-  <!-- FILTER SECTION -->
   <div class="filter-section">
     <div class="filter-heading">
       <div>
@@ -40,15 +36,13 @@
     </div>
 
     <div class="workspace-filter">
-      <label for="workspaceFilter"> Filter by Workspace </label>
-
+      <label for="workspaceFilter">Filter by Workspace</label>
       <select
         id="workspaceFilter"
         [value]="selectedWorkspaceId"
         (change)="filterByWorkspace($any($event.target).value)"
       >
         <option value="">All Workspaces</option>
-
         @for (workspace of workspaces; track workspace._id) {
           <option [value]="workspace._id">
             {{ workspace.name }}
@@ -58,21 +52,16 @@
     </div>
   </div>
 
-  <!-- LOADING -->
   @if (isLoading) {
     <div class="loading-state">
       <i class="bi bi-arrow-repeat"></i>
       <p>Loading workspace users...</p>
     </div>
   } @else {
-    <!-- USERS TABLE SECTION -->
     <div class="members-section">
       <div class="section-header">
         <div>
-          <h3>
-            {{ selectedWorkspaceId ? 'Workspace Members' : 'All Users' }}
-          </h3>
-
+          <h3>{{ selectedWorkspaceId ? 'Workspace Members' : 'All Users' }}</h3>
           <p>
             {{
               selectedWorkspaceId
@@ -89,14 +78,11 @@
       </div>
 
       @if (filteredMembers.length === 0) {
-        <!-- EMPTY STATE -->
         <div class="empty-state">
           <div class="empty-icon">
             <i class="bi bi-people"></i>
           </div>
-
           <h3>No Users Found</h3>
-
           <p>
             {{
               selectedWorkspaceId
@@ -106,7 +92,6 @@
           </p>
         </div>
       } @else {
-        <!-- USERS TABLE -->
         <div class="table-card">
           <div class="table-responsive">
             <table class="users-table">
@@ -133,7 +118,6 @@
                     (click)="openMemberDetails(member)"
                     (keydown.enter)="openMemberDetails(member)"
                   >
-                    <!-- USER -->
                     <td>
                       <div class="user-info">
                         <div class="avatar">
@@ -141,28 +125,20 @@
                             member.userId?.name ? member.userId.name.charAt(0).toUpperCase() : '?'
                           }}
                         </div>
-
                         <span class="user-name">
                           {{ member.userId?.name || 'Unknown User' }}
                         </span>
                       </div>
                     </td>
 
-                    <!-- EMAIL -->
                     <td>
-                      <span class="email-text">
-                        {{ member.userId?.email || '—' }}
-                      </span>
+                      <span class="email-text">{{ member.userId?.email || '—' }}</span>
                     </td>
 
-                    <!-- WORKSPACE -->
                     <td>
-                      <span class="workspace-name">
-                        {{ member.workspaceId?.name || '—' }}
-                      </span>
+                      <span class="workspace-name">{{ member.workspaceId?.name || '—' }}</span>
                     </td>
 
-                    <!-- ROLE -->
                     <td>
                       <span
                         class="role-badge"
@@ -173,7 +149,6 @@
                       </span>
                     </td>
 
-                    <!-- ACTIONS -->
                     @if (canManageWorkspace) {
                       <td>
                         <div class="table-actions">
@@ -212,7 +187,6 @@
             </table>
           </div>
 
-          <!-- PAGINATION -->
           <div class="pagination-container">
             <div class="pagination-info">
               Showing
@@ -225,12 +199,9 @@
             <div class="pagination-controls">
               <div class="page-size-selector">
                 <label for="pageSize">Rows per page:</label>
-
                 <select id="pageSize" [value]="pageSize" (change)="changePageSize($event)">
                   @for (size of pageSizeOptions; track size) {
-                    <option [value]="size">
-                      {{ size }}
-                    </option>
+                    <option [value]="size">{{ size }}</option>
                   }
                 </select>
               </div>
@@ -273,7 +244,6 @@
   }
 </div>
 
-<!-- USER DETAILS MODAL -->
 @if (showDetailsModal && selectedMemberForDetails) {
   <div class="modal-overlay" (click)="closeDetailsModal()">
     <div
@@ -310,51 +280,33 @@
           </div>
 
           <div>
-            <h4>
-              {{ selectedMemberForDetails.userId?.name || 'Unknown User' }}
-            </h4>
-
-            <p>
-              {{ selectedMemberForDetails.userId?.email || '—' }}
-            </p>
+            <h4>{{ selectedMemberForDetails.userId?.name || 'Unknown User' }}</h4>
+            <p>{{ selectedMemberForDetails.userId?.email || '—' }}</p>
           </div>
         </div>
 
         <div class="detail-item">
           <span class="detail-label">User Name</span>
-
-          <span class="detail-value">
-            {{ selectedMemberForDetails.userId?.name || '—' }}
-          </span>
+          <span class="detail-value">{{ selectedMemberForDetails.userId?.name || '—' }}</span>
         </div>
 
         <div class="detail-item">
           <span class="detail-label">Email Address</span>
-
-          <span class="detail-value">
-            {{ selectedMemberForDetails.userId?.email || '—' }}
-          </span>
+          <span class="detail-value">{{ selectedMemberForDetails.userId?.email || '—' }}</span>
         </div>
 
         <div class="detail-item">
           <span class="detail-label">Workspace Name</span>
-
-          <span class="detail-value">
-            {{ selectedMemberForDetails.workspaceId?.name || '—' }}
-          </span>
+          <span class="detail-value">{{ selectedMemberForDetails.workspaceId?.name || '—' }}</span>
         </div>
 
         <div class="detail-item">
           <span class="detail-label">Workspace Slug</span>
-
-          <span class="detail-value">
-            {{ selectedMemberForDetails.workspaceId?.slug || '—' }}
-          </span>
+          <span class="detail-value">{{ selectedMemberForDetails.workspaceId?.slug || '—' }}</span>
         </div>
 
         <div class="detail-item">
           <span class="detail-label">Workspace Role</span>
-
           <span
             class="role-badge"
             [class.editor]="selectedMemberForDetails.role === 'editor'"
@@ -372,7 +324,6 @@
   </div>
 }
 
-<!-- REMOVE MEMBER CONFIRMATION MODAL -->
 @if (showDeleteModal && selectedMemberForDelete) {
   <div class="modal-overlay" (click)="closeDeleteModal()">
     <div
@@ -389,13 +340,10 @@
       <div class="confirmation-body">
         <p>
           Are you sure you want to remove
-          <strong>
-            {{ selectedMemberForDelete.userId?.name }}
-          </strong>
+          <strong>{{ selectedMemberForDelete.userId?.name }}</strong>
           from
-          <strong> {{ selectedMemberForDelete.workspaceId?.name }} </strong>?
+          <strong>{{ selectedMemberForDelete.workspaceId?.name }}</strong>?
         </p>
-
         <p class="delete-warning">This user will lose access to this workspace.</p>
       </div>
 
