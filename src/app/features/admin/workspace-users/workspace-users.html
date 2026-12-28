@@ -1,0 +1,371 @@
+<div class="workspace-users-container">
+  <div class="page-header">
+    <div>
+      <h2>Workspace Users</h2>
+      <p>Manage users and their roles across your workspaces.</p>
+    </div>
+
+    @if (canManageWorkspace && selectedWorkspaceId) {
+      <button type="button" class="add-button" (click)="openAddUserPage()">
+        <i class="bi bi-plus-lg"></i>
+        Add User
+      </button>
+    }
+  </div>
+
+  @if (successMessage) {
+    <div class="success-message">
+      <i class="bi bi-check-circle-fill"></i>
+      {{ successMessage }}
+    </div>
+  }
+
+  @if (errorMessage) {
+    <div class="error-message">
+      <i class="bi bi-exclamation-circle-fill"></i>
+      {{ errorMessage }}
+    </div>
+  }
+
+  <div class="filter-section">
+    <div class="filter-heading">
+      <div>
+        <h3>All Workspace Users</h3>
+        <p>View and manage users across your workspaces.</p>
+      </div>
+    </div>
+
+    <div class="workspace-filter">
+      <label for="workspaceFilter">Filter by Workspace</label>
+      <select
+        id="workspaceFilter"
+        [value]="selectedWorkspaceId"
+        (change)="filterByWorkspace($any($event.target).value)"
+      >
+        <option value="">All Workspaces</option>
+        @for (workspace of workspaces; track workspace._id) {
+          <option [value]="workspace._id">
+            {{ workspace.name }}
+          </option>
+        }
+      </select>
+    </div>
+  </div>
+
+  @if (isLoading) {
+    <div class="loading-state">
+      <i class="bi bi-arrow-repeat"></i>
+      <p>Loading workspace users...</p>
+    </div>
+  } @else {
+    <div class="members-section">
+      <div class="section-header">
+        <div>
+          <h3>{{ selectedWorkspaceId ? 'Workspace Members' : 'All Users' }}</h3>
+          <p>
+            {{
+              selectedWorkspaceId
+                ? 'Users belonging to the selected workspace.'
+                : 'Users and their workspace memberships.'
+            }}
+          </p>
+        </div>
+
+        <span class="member-count">
+          {{ filteredMembers.length }}
+          {{ filteredMembers.length === 1 ? 'Member' : 'Members' }}
+        </span>
+      </div>
+
+      @if (filteredMembers.length === 0) {
+        <div class="empty-state">
+          <div class="empty-icon">
+            <i class="bi bi-people"></i>
+          </div>
+          <h3>No Users Found</h3>
+          <p>
+            {{
+              selectedWorkspaceId
+                ? 'There are no users in this workspace.'
+                : 'No workspace users are available yet.'
+            }}
+          </p>
+        </div>
+      } @else {
+        <div class="table-card">
+          <div class="table-responsive">
+            <table class="users-table">
+              <thead>
+                <tr>
+                  <th>User</th>
+                  <th>Email Address</th>
+                  <th>Workspace Name</th>
+                  <th>Role</th>
+
+                  @if (canManageWorkspace) {
+                    <th class="actions-heading">Actions</th>
+                  }
+                </tr>
+              </thead>
+
+              <tbody>
+                @for (member of paginatedMembers; track member._id) {
+                  <tr
+                    class="clickable-row"
+                    tabindex="0"
+                    role="button"
+                    aria-label="View user details"
+                    (click)="openMemberDetails(member)"
+                    (keydown.enter)="openMemberDetails(member)"
+                  >
+                    <td>
+                      <div class="user-info">
+                        <div class="avatar">
+                          {{
+                            member.userId?.name ? member.userId.name.charAt(0).toUpperCase() : '?'
+                          }}
+                        </div>
+                        <span class="user-name">
+                          {{ member.userId?.name || 'Unknown User' }}
+                        </span>
+                      </div>
+                    </td>
+
+                    <td>
+                      <span class="email-text">{{ member.userId?.email || '—' }}</span>
+                    </td>
+
+                    <td>
+                      <span class="workspace-name">{{ member.workspaceId?.name || '—' }}</span>
+                    </td>
+
+                    <td>
+                      <span
+                        class="role-badge"
+                        [class.editor]="member.role === 'editor'"
+                        [class.viewer]="member.role === 'viewer'"
+                      >
+                        {{ member.role }}
+                      </span>
+                    </td>
+
+                    @if (canManageWorkspace) {
+                      <td>
+                        <div class="table-actions">
+                          @if (member.userId?._id !== currentUserId) {
+                            <select
+                              class="role-select"
+                              [value]="member.role"
+                              [disabled]="isUpdating"
+                              aria-label="Change user role"
+                              (click)="$event.stopPropagation()"
+                              (keydown)="$event.stopPropagation()"
+                              (change)="updateMemberRole(member, $any($event.target).value)"
+                            >
+                              <option value="editor">Editor</option>
+                              <option value="viewer">Viewer</option>
+                            </select>
+
+                            <button
+                              type="button"
+                              class="action-button delete-action"
+                              title="Remove user"
+                              aria-label="Remove user"
+                              (click)="$event.stopPropagation(); confirmRemoveMember(member)"
+                            >
+                              <i class="bi bi-trash3"></i>
+                            </button>
+                          } @else {
+                            <span class="self-label">You</span>
+                          }
+                        </div>
+                      </td>
+                    }
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+
+          <div class="pagination-container">
+            <div class="pagination-info">
+              Showing
+              <strong>{{ startRecord }}–{{ endRecord }}</strong>
+              of
+              <strong>{{ filteredMembers.length }}</strong>
+              users
+            </div>
+
+            <div class="pagination-controls">
+              <div class="page-size-selector">
+                <label for="pageSize">Rows per page:</label>
+                <select id="pageSize" [value]="pageSize" (change)="changePageSize($event)">
+                  @for (size of pageSizeOptions; track size) {
+                    <option [value]="size">{{ size }}</option>
+                  }
+                </select>
+              </div>
+
+              <button
+                type="button"
+                class="pagination-button"
+                aria-label="Previous page"
+                [disabled]="currentPage === 1"
+                (click)="changePage(currentPage - 1)"
+              >
+                <i class="bi bi-chevron-left"></i>
+              </button>
+
+              @for (page of pageNumbers; track page) {
+                <button
+                  type="button"
+                  class="pagination-button page-number"
+                  [class.active]="currentPage === page"
+                  (click)="changePage(page)"
+                >
+                  {{ page }}
+                </button>
+              }
+
+              <button
+                type="button"
+                class="pagination-button"
+                aria-label="Next page"
+                [disabled]="currentPage === totalPages"
+                (click)="changePage(currentPage + 1)"
+              >
+                <i class="bi bi-chevron-right"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  }
+</div>
+
+@if (showDetailsModal && selectedMemberForDetails) {
+  <div class="modal-overlay" (click)="closeDetailsModal()">
+    <div
+      class="details-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="userDetailsTitle"
+      (click)="$event.stopPropagation()"
+    >
+      <div class="modal-header">
+        <div>
+          <h3 id="userDetailsTitle">User Details</h3>
+          <p>View workspace membership information.</p>
+        </div>
+
+        <button
+          type="button"
+          class="close-modal-button"
+          aria-label="Close"
+          (click)="closeDetailsModal()"
+        >
+          &times;
+        </button>
+      </div>
+
+      <div class="details-content">
+        <div class="detail-user">
+          <div class="detail-avatar">
+            {{
+              selectedMemberForDetails.userId?.name
+                ? selectedMemberForDetails.userId.name.charAt(0).toUpperCase()
+                : '?'
+            }}
+          </div>
+
+          <div>
+            <h4>{{ selectedMemberForDetails.userId?.name || 'Unknown User' }}</h4>
+            <p>{{ selectedMemberForDetails.userId?.email || '—' }}</p>
+          </div>
+        </div>
+
+        <div class="detail-item">
+          <span class="detail-label">User Name</span>
+          <span class="detail-value">{{ selectedMemberForDetails.userId?.name || '—' }}</span>
+        </div>
+
+        <div class="detail-item">
+          <span class="detail-label">Email Address</span>
+          <span class="detail-value">{{ selectedMemberForDetails.userId?.email || '—' }}</span>
+        </div>
+
+        <div class="detail-item">
+          <span class="detail-label">Workspace Name</span>
+          <span class="detail-value">{{ selectedMemberForDetails.workspaceId?.name || '—' }}</span>
+        </div>
+
+        <div class="detail-item">
+          <span class="detail-label">Workspace Slug</span>
+          <span class="detail-value">{{ selectedMemberForDetails.workspaceId?.slug || '—' }}</span>
+        </div>
+
+        <div class="detail-item">
+          <span class="detail-label">Workspace Role</span>
+          <span
+            class="role-badge"
+            [class.editor]="selectedMemberForDetails.role === 'editor'"
+            [class.viewer]="selectedMemberForDetails.role === 'viewer'"
+          >
+            {{ selectedMemberForDetails.role }}
+          </span>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="secondary-button" (click)="closeDetailsModal()">Close</button>
+      </div>
+    </div>
+  </div>
+}
+
+@if (showDeleteModal && selectedMemberForDelete) {
+  <div class="modal-overlay" (click)="closeDeleteModal()">
+    <div
+      class="confirmation-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="removeUserTitle"
+      (click)="$event.stopPropagation()"
+    >
+      <div class="modal-header">
+        <h3 id="removeUserTitle">Remove Workspace User</h3>
+      </div>
+
+      <div class="confirmation-body">
+        <p>
+          Are you sure you want to remove
+          <strong>{{ selectedMemberForDelete.userId?.name }}</strong>
+          from
+          <strong>{{ selectedMemberForDelete.workspaceId?.name }}</strong>?
+        </p>
+        <p class="delete-warning">This user will lose access to this workspace.</p>
+      </div>
+
+      <div class="modal-actions">
+        <button
+          type="button"
+          class="secondary-button"
+          (click)="closeDeleteModal()"
+          [disabled]="isDeleting"
+        >
+          Cancel
+        </button>
+
+        <button
+          type="button"
+          class="confirm-delete-button"
+          (click)="removeMember()"
+          [disabled]="isDeleting"
+        >
+          {{ isDeleting ? 'Removing...' : 'Remove User' }}
+        </button>
+      </div>
+    </div>
+  </div>
+}

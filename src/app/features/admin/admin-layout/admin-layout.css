@@ -1,0 +1,502 @@
+.admin-layout {
+  display: flex;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #eeeaf7 0%, #f5edf0 50%, #e9eff5 100%);
+  font-family: 'Manrope', 'Segoe UI', sans-serif;
+  color: #34314a;
+}
+
+.sidebar {
+  width: 255px;
+  min-width: 255px;
+  min-height: 100vh;
+  padding: 25px 17px;
+  background: rgba(255, 255, 255, 0.72);
+  border-right: 1px solid #e4deed;
+  color: #45405c;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  backdrop-filter: blur(12px);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 8px 30px;
+  border-bottom: 1px solid #e8e1ed;
+  text-decoration: none;
+  cursor: pointer;
+  color: inherit;
+}
+
+.brand-icon {
+  width: 43px;
+  height: 43px;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #8176a5, #a394bd);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 23px;
+  font-weight: 800;
+  color: white;
+  flex-shrink: 0;
+  box-shadow: 0 5px 12px rgba(129, 118, 165, 0.2);
+}
+
+.brand-name h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  color: #39334f;
+  letter-spacing: -0.6px;
+}
+
+.brand-name h2 span {
+  color: #887ba8;
+}
+
+.brand-name p {
+  margin: 5px 0 0;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: #938aa7;
+  font-weight: 700;
+}
+
+.sidebar-nav {
+  margin-top: 30px;
+}
+
+.nav-heading {
+  margin: 0 0 15px 12px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: #9b93aa;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 13px 14px;
+  margin-bottom: 8px;
+  border-radius: 11px;
+  color: #716b82;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.nav-icon {
+  width: 22px;
+  font-size: 19px;
+  text-align: center;
+}
+
+.nav-link:hover {
+  background: #f0ecf7;
+  color: #71658f;
+  transform: translateX(2px);
+}
+
+.nav-link.active {
+  background: linear-gradient(135deg, #e8e1f2, #eee7f1);
+  color: #65577f;
+  font-weight: 800;
+  box-shadow: inset 3px 0 0 #9284b2;
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  padding-top: 25px;
+}
+
+.sidebar-note {
+  margin-top: 18px;
+  padding: 16px 10px 0;
+  border-top: 1px solid #e8e1ed;
+}
+
+.sidebar-note p {
+  margin: 0 0 6px;
+  font-size: 13px;
+  font-weight: 800;
+  color: #554c6b;
+}
+
+.sidebar-note span {
+  color: #938ba2;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.main-content {
+  flex: 1;
+  min-width: 0;
+  padding: 28px 32px;
+  background: linear-gradient(135deg, #f1edf7 0%, #f7f1f3 55%, #edf2f8 100%);
+}
+
+.top-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 0 0 22px;
+  margin-bottom: 25px;
+  border-bottom: 1px solid #e2dce9;
+}
+
+.header-label {
+  color: #938ba2;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.top-header h3 {
+  margin: 6px 0 0;
+  color: #39334f;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.6px;
+}
+
+.profile-menu-container {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.admin-profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 10px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.2s ease;
+}
+
+.admin-profile:hover {
+  background: rgba(255, 255, 255, 0.65);
+  border-color: #e5ddec;
+}
+
+.admin-avatar {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #e5def1;
+  color: #76688f;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.admin-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.admin-info h4 {
+  margin: 0;
+  color: #49425e;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.admin-info small {
+  color: #92899f;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.dropdown-arrow {
+  color: #887d9d;
+  font-size: 18px;
+}
+
+.profile-dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 210px;
+  background: #fff;
+  border: 1px solid #e8e1ed;
+  border-radius: 12px;
+  padding: 7px;
+  box-shadow: 0 12px 30px rgba(75, 61, 100, 0.12);
+  z-index: 100;
+}
+
+.dropdown-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: white;
+  color: #554d69;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.dropdown-item:hover {
+  background: #f3eff8;
+}
+
+.dropdown-item:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.dropdown-item small {
+  margin-left: auto;
+  color: #a39bad;
+  font-size: 10px;
+}
+
+.logout-item {
+  color: #c45e6c;
+}
+
+.logout-item:hover {
+  background: #fbf0f1;
+}
+
+.page-content {
+  width: 100%;
+  min-width: 0;
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(48, 39, 66, 0.4);
+  backdrop-filter: blur(4px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  z-index: 1000;
+}
+
+.logout-modal {
+  width: 100%;
+  max-width: 400px;
+  padding: 30px;
+  background: #fff;
+  border: 1px solid #eee7f2;
+  border-radius: 17px;
+  box-shadow: 0 18px 45px rgba(64, 48, 88, 0.17);
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.modal-icon {
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  background: #f8e9eb;
+  color: #c45e6c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 25px;
+}
+
+.logout-modal h3 {
+  color: #403951;
+  margin: 0 0 10px;
+  font-size: 21px;
+  font-weight: 800;
+}
+
+.logout-modal p {
+  color: #898196;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.7;
+  margin-bottom: 25px;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.modal-actions button {
+  padding: 11px 18px;
+  border: none;
+  border-radius: 9px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  transition: all 0.2s ease;
+}
+
+.cancel-button {
+  background: #f0edf5;
+  color: #625a75;
+}
+
+.cancel-button:hover {
+  background: #e6e0ef;
+}
+
+.confirm-button {
+  background: #c96c78;
+  color: white;
+}
+
+.confirm-button:hover {
+  background: #b95765;
+}
+
+@media (max-width: 900px) {
+  .sidebar {
+    width: 220px;
+    min-width: 220px;
+    padding: 22px 13px;
+  }
+
+  .main-content {
+    padding: 22px 20px;
+  }
+}
+
+@media (max-width: 550px) {
+  .admin-layout {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    min-width: 100%;
+    min-height: auto;
+    padding: 15px;
+  }
+
+  .brand {
+    padding-bottom: 15px;
+  }
+
+  .sidebar-nav {
+    margin-top: 15px;
+    display: flex;
+    gap: 8px;
+  }
+
+  .nav-link {
+    flex: 1;
+    justify-content: center;
+    padding: 11px 8px;
+    margin-bottom: 0;
+    gap: 7px;
+    font-size: 11px;
+  }
+
+  .nav-icon {
+    width: auto;
+    font-size: 16px;
+  }
+
+  .sidebar-footer {
+    display: none;
+  }
+
+  .main-content {
+    padding: 18px 14px;
+  }
+
+  .top-header {
+    align-items: center;
+    padding-bottom: 15px;
+    margin-bottom: 18px;
+  }
+
+  .top-header h3 {
+    font-size: 19px;
+  }
+
+  .admin-profile {
+    gap: 7px;
+    padding: 5px;
+  }
+
+  .admin-avatar {
+    width: 36px;
+    height: 36px;
+  }
+
+  .admin-info h4 {
+    font-size: 12px;
+  }
+
+  .admin-info small {
+    font-size: 10px;
+  }
+
+  .dropdown-arrow {
+    font-size: 15px;
+  }
+
+  .profile-dropdown {
+    width: 190px;
+  }
+
+  .logout-modal {
+    padding: 24px 18px;
+  }
+
+  .modal-actions {
+    flex-wrap: wrap;
+  }
+
+  .modal-actions button {
+    flex: 1;
+  }
+}
+
+@media (max-width: 360px) {
+  .admin-info {
+    display: none;
+  }
+
+  .main-content {
+    padding: 15px 10px;
+  }
+
+  .top-header h3 {
+    font-size: 17px;
+  }
+
+  .nav-link {
+    font-size: 10px;
+    gap: 5px;
+  }
+}
