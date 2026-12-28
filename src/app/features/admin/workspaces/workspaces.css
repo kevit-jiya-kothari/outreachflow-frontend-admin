@@ -91,7 +91,7 @@
 }
 
 .form-group input:focus {
-  border-color: #2563eb;
+  border-color: #8f85a8;
 }
 
 .validation-error {
@@ -120,12 +120,12 @@
 }
 
 .primary-button {
-  background: #2563eb;
+  background: #8f85a8;
   color: #ffffff;
 }
 
 .primary-button:hover {
-  background: #1d4ed8;
+  background: #786d91;
 }
 
 .secondary-button {
@@ -169,7 +169,7 @@
 }
 
 .workspace-count {
-  color: #2563eb;
+  color: #8f85a8;
   background: #eff6ff;
   padding: 7px 12px;
   border-radius: 20px;
@@ -237,7 +237,7 @@
 }
 
 .clickable-row:focus-visible {
-  outline: 2px solid #2563eb;
+  outline: 2px solid #8f85a8;
   outline-offset: -2px;
 }
 
@@ -257,7 +257,7 @@
   justify-content: center;
   border-radius: 8px;
   background: #eef4ff;
-  color: #2563eb;
+  color: #8f85a8;
   font-size: 15px;
   font-weight: 700;
 }
@@ -301,13 +301,13 @@
 }
 
 .view-action {
-  background: #eff6ff;
-  color: #2563eb;
-  border: 1px solid #bfdbfe;
+  background: #f1eef6;
+  color: #8f85a8;
+  border: 1px solid #d8d0e5;
 }
 
 .view-action:hover {
-  background: #dbeafe;
+  background: #e7e1ef;
 }
 
 .edit-action {
@@ -397,14 +397,14 @@
 }
 
 .pagination-button:hover:not(:disabled) {
-  border-color: #2563eb;
-  color: #2563eb;
+  border-color: #8f85a8;
+  color: #8f85a8;
   background: #eff6ff;
 }
 
 .pagination-button.active {
-  background: #2563eb;
-  border-color: #2563eb;
+  background: #8f85a8;
+  border-color: #8f85a8;
   color: #ffffff;
 }
 
@@ -430,7 +430,7 @@
   margin: 0 auto 14px;
   background: #eff6ff;
   border-radius: 12px;
-  color: #2563eb;
+  color: #8f85a8;
   font-size: 23px;
 }
 
@@ -554,7 +554,7 @@
   padding: 9px 20px;
   border: none;
   border-radius: 7px;
-  background: #2563eb;
+  background: #8f85a8;
   color: #ffffff;
   font-size: 13px;
   font-weight: 600;
@@ -562,7 +562,7 @@
 }
 
 .details-close-button:hover {
-  background: #1d4ed8;
+  background: #786d91;
 }
 
 .confirmation-modal {
