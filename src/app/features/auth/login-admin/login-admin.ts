@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, OnDestroy } from '@angular/core';
 import { FormBuilder, Validators, ReactiveFormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
@@ -12,10 +12,12 @@ import { AuthService, LoginRequest } from '../../../core/services/auth.service';
   templateUrl: './login-admin.html',
   styleUrl: './login-admin.css',
 })
-export class LoginAdmin {
+export class LoginAdmin implements OnDestroy {
   private readonly fb = inject(FormBuilder);
   private readonly authService = inject(AuthService);
   private readonly router = inject(Router);
+
+  private errorTimeout?: ReturnType<typeof setTimeout>;
 
   errorMessage = '';
   isLoading = false;
@@ -25,6 +27,34 @@ export class LoginAdmin {
     email: ['', [Validators.required, Validators.email]],
     password: ['', Validators.required],
   });
+
+  ngOnDestroy(): void {
+    if (this.errorTimeout) {
+      clearTimeout(this.errorTimeout);
+    }
+  }
+
+  private showError(message: string): void {
+    this.errorMessage = message;
+
+    if (this.errorTimeout) {
+      clearTimeout(this.errorTimeout);
+    }
+
+    this.errorTimeout = setTimeout(() => {
+      this.errorMessage = '';
+      this.errorTimeout = undefined;
+    }, 3000);
+  }
+
+  private clearError(): void {
+    this.errorMessage = '';
+
+    if (this.errorTimeout) {
+      clearTimeout(this.errorTimeout);
+      this.errorTimeout = undefined;
+    }
+  }
 
   togglePasswordVisibility(): void {
     this.showPassword = !this.showPassword;
@@ -37,7 +67,7 @@ export class LoginAdmin {
     }
 
     this.isLoading = true;
-    this.errorMessage = '';
+    this.clearError();
 
     const loginData: LoginRequest = this.loginForm.getRawValue();
 
@@ -55,8 +85,9 @@ export class LoginAdmin {
       .subscribe((response) => {
         if (!response.user.isSuperAdmin) {
           this.authService.logout();
-          this.errorMessage =
-            'This account does not have administrator access. Please use the OutreachFlow portal.';
+          this.showError(
+            'This account does not have administrator access. Please use the OutreachFlow portal.',
+          );
           return;
         }
 
@@ -66,15 +97,15 @@ export class LoginAdmin {
 
   private setError(error: HttpErrorResponse): void {
     if (error.status === 401) {
-      this.errorMessage = 'Invalid email address or password.';
+      this.showError('Invalid email address or password.');
     } else if (error.status === 403) {
-      this.errorMessage = error.error?.message || 'Your account is not activated.';
+      this.showError(error.error?.message || 'Your account is not activated.');
     } else if (error.status === 0) {
-      this.errorMessage = 'Unable to connect to the server. Please try again.';
+      this.showError('Unable to connect to the server. Please try again.');
     } else if (error.status >= 500) {
-      this.errorMessage = 'Server error. Please try again later.';
+      this.showError('Server error. Please try again later.');
     } else {
-      this.errorMessage = error.error?.message || 'Unable to sign in. Please try again.';
+      this.showError(error.error?.message || 'Unable to sign in. Please try again.');
     }
   }
 }
